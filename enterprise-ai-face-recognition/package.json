@@ -1,0 +1,28 @@
+{
+  "name": "enterprise-ai-face-recognition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise AI Face Recognition Platform - Microservices Architecture",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:auth\" \"npm run dev:user\" \"npm run dev:face-recognition\" \"npm run dev:attendance\" \"npm run dev:camera\" \"npm run dev:notification\" \"npm run dev:analytics\" \"npm run dev:audit\"",
+    "dev:gateway": "cd services/gateway && npm run dev",
+    "dev:auth": "cd services/auth && npm run dev",
+    "dev:user": "cd services/user && npm run dev",
+    "dev:face-recognition": "cd services/face-recognition && npm run dev",
+    "dev:attendance": "cd services/attendance && npm run dev",
+    "dev:camera": "cd services/camera && npm run dev",
+    "dev:notification": "cd services/notification && npm run dev",
+    "dev:analytics": "cd services/analytics && npm run dev",
+    "dev:audit": "cd services/audit && npm run dev",
+    "dev:ai": "cd ai-microservice && uvicorn main:app --reload --port 8000",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd services/gateway && npm install && cd ../auth && npm install && cd ../user && npm install && cd ../face-recognition && npm install && cd ../attendance && npm install && cd ../camera && npm install && cd ../notification && npm install && cd ../analytics && npm install && cd ../audit && npm install && cd ../../frontend && npm install",
+    "build": "docker-compose build",
+    "up": "docker-compose up -d",
+    "down": "docker-compose down",
+    "seed": "cd services/auth && npm run seed"
+  },
+  "dependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

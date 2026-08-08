@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  body {
+    @apply bg-background text-white font-sans antialiased;
+    background: linear-gradient(135deg, #071A3D 0%, #0D2B5B 50%, #071A3D 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.5); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(37,99,235,0.7); }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.08] backdrop-blur-xl shadow-glass;
+    transition: all 0.3s ease;
+  }
+  .glass-card:hover {
+    @apply bg-white/[0.12] border-white/20;
+  }
+  .glass-input {
+    @apply w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-white/40;
+    @apply focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+  }
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-medium;
+    @apply hover:shadow-glow transition-all duration-300 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl bg-white/[0.08] border border-white/10 text-white font-medium;
+    @apply hover:bg-white/[0.12] transition-all duration-300 active:scale-95;
+  }
+  .btn-danger {
+    @apply px-6 py-3 rounded-xl bg-danger/20 border border-danger/30 text-danger font-medium;
+    @apply hover:bg-danger/30 transition-all duration-300 active:scale-95;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/60 hover:text-white hover:bg-white/[0.05] transition-all;
+  }
+  .nav-link.active {
+    @apply text-white bg-gradient-to-r from-primary/20 to-accent/10 border-l-4 border-accent;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: enterprise-ai-face-recognition
+  labels:
+    name: enterprise-ai-face-recognition
+    environment: production
+    managed-by: kubectl
